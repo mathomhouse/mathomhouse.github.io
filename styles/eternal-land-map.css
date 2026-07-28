@@ -1,0 +1,91 @@
+/* ───────────────────────────────────────────────────────────────
+   MATHOM HOUSE — Eternal Land Map (blank, to-scale)
+   Requires: mathomhouse.css, layout.css, calculators.css
+   ─────────────────────────────────────────────────────────────── */
+
+.elm-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.elm-toolbar-info {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+.elm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.elm-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface2);
+  color: var(--text-dim);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.elm-legend-item.active {
+  color: var(--text);
+  border-color: var(--gold-dim);
+}
+.elm-legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+  opacity: 0.5;
+}
+.elm-legend-item.active .elm-legend-swatch {
+  opacity: 1;
+}
+
+.elm-canvas-wrap {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  touch-action: none;
+  height: 720px;
+}
+#elmCanvas {
+  display: block;
+  cursor: grab;
+}
+#elmCanvas:active {
+  cursor: grabbing;
+}
+
+.elm-tooltip {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+  background: var(--surface2);
+  border: 1px solid var(--gold-dim);
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.8rem;
+  color: var(--text);
+  white-space: nowrap;
+  transform: translate(-50%, -130%);
+  z-index: 5;
+}

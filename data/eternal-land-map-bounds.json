@@ -1,0 +1,7 @@
+{
+  "minTileX": 7.0,
+  "maxTileX": 764.0,
+  "minTileY": 3.0,
+  "maxTileY": 1532.0,
+  "note": "Bounds derived empirically from explored area; real map may extend slightly further. tileX/tileY are real in-game tile coordinates, verified via formula screenX=112*(tileX+1), screenY=-81*(tileY+1)."
+}

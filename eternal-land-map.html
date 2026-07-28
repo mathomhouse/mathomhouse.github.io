@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Eternal Land Map | Mathom House</title>
+
+  <script>(function(){var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})()</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles/mathomhouse.css">
+  <link rel="stylesheet" href="styles/header.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/calculators.css">
+  <link rel="stylesheet" href="styles/eternal-land-map.css">
+
+  <script src="header.js" defer></script>
+</head>
+<body>
+  <header id="header-placeholder"></header>
+
+  <div class="container">
+    <h1>Eternal Land Map</h1>
+    <p class="calc-desc">
+      A to-scale, blank layout of the real Eternal Land map — sized and proportioned from real in-game
+      tile coordinates. Points of interest aren't plotted yet; this is just the base map at true scale.
+    </p>
+
+    <div class="elm-toolbar">
+      <span class="elm-toolbar-info" id="elmInfo">Loading…</span>
+      <button class="calc-btn reset-btn" id="elmResetView">Reset View</button>
+    </div>
+
+    <div class="elm-legend" id="elmLegend"></div>
+
+    <div class="elm-canvas-wrap">
+      <canvas id="elmCanvas"></canvas>
+      <div class="elm-tooltip" id="elmTooltip"></div>
+    </div>
+  </div>
+
+  <script src="scripts/eternal-land-map.js"></script>
+</body>
+</html>

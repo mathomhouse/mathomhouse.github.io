@@ -1,0 +1,776 @@
+[
+  {
+    "id": 6001101,
+    "name": "Expedition Outpost",
+    "x": 96,
+    "y": -226
+  },
+  {
+    "id": 6001102,
+    "name": "Expedition Outpost",
+    "x": 126,
+    "y": -268
+  },
+  {
+    "id": 6001103,
+    "name": "Expedition Outpost",
+    "x": 135,
+    "y": -393
+  },
+  {
+    "id": 6001104,
+    "name": "Expedition Outpost",
+    "x": 91,
+    "y": -443
+  },
+  {
+    "id": 6001105,
+    "name": "Expedition Base",
+    "x": 110,
+    "y": -325
+  },
+  {
+    "id": 6001106,
+    "name": "Lv.1 Gate",
+    "x": 216,
+    "y": -261
+  },
+  {
+    "id": 6001107,
+    "name": "Lv.1 Gate",
+    "x": 207,
+    "y": -328
+  },
+  {
+    "id": 6001108,
+    "name": "Lv.1 Gate",
+    "x": 194,
+    "y": -389
+  },
+  {
+    "id": 6001109,
+    "name": "Lv.1 Gate",
+    "x": 190,
+    "y": -450
+  },
+  {
+    "id": 6001201,
+    "name": "Expedition Outpost",
+    "x": 183,
+    "y": -88
+  },
+  {
+    "id": 6001202,
+    "name": "Expedition Outpost",
+    "x": 261,
+    "y": -109
+  },
+  {
+    "id": 6001203,
+    "name": "Expedition Outpost",
+    "x": 427,
+    "y": -110
+  },
+  {
+    "id": 6001204,
+    "name": "Expedition Outpost",
+    "x": 474,
+    "y": -71
+  },
+  {
+    "id": 6001205,
+    "name": "Expedition Base",
+    "x": 347,
+    "y": -97
+  },
+  {
+    "id": 6001206,
+    "name": "Lv.1 Gate",
+    "x": 276,
+    "y": -160
+  },
+  {
+    "id": 6001207,
+    "name": "Lv.1 Gate",
+    "x": 359,
+    "y": -169
+  },
+  {
+    "id": 6001208,
+    "name": "Lv.1 Gate",
+    "x": 441,
+    "y": -156
+  },
+  {
+    "id": 6001209,
+    "name": "Lv.1 Gate",
+    "x": 518,
+    "y": -135
+  },
+  {
+    "id": 6001301,
+    "name": "Expedition Outpost",
+    "x": 638,
+    "y": -73
+  },
+  {
+    "id": 6001302,
+    "name": "Expedition Outpost",
+    "x": 703,
+    "y": -102
+  },
+  {
+    "id": 6001303,
+    "name": "Expedition Outpost",
+    "x": 858,
+    "y": -121
+  },
+  {
+    "id": 6001304,
+    "name": "Expedition Outpost",
+    "x": 917,
+    "y": -83
+  },
+  {
+    "id": 6001305,
+    "name": "Expedition Base",
+    "x": 788,
+    "y": -91
+  },
+  {
+    "id": 6001306,
+    "name": "Lv.1 Gate",
+    "x": 616,
+    "y": -167
+  },
+  {
+    "id": 6001307,
+    "name": "Lv.1 Gate",
+    "x": 696,
+    "y": -174
+  },
+  {
+    "id": 6001308,
+    "name": "Lv.1 Gate",
+    "x": 774,
+    "y": -181
+  },
+  {
+    "id": 6001309,
+    "name": "Lv.1 Gate",
+    "x": 844,
+    "y": -184
+  },
+  {
+    "id": 6001401,
+    "name": "Expedition Outpost",
+    "x": 1017,
+    "y": -185
+  },
+  {
+    "id": 6001402,
+    "name": "Expedition Outpost",
+    "x": 944,
+    "y": -234
+  },
+  {
+    "id": 6001403,
+    "name": "Expedition Outpost",
+    "x": 1017,
+    "y": -359
+  },
+  {
+    "id": 6001404,
+    "name": "Expedition Outpost",
+    "x": 995,
+    "y": -422
+  },
+  {
+    "id": 6001405,
+    "name": "Expedition Base",
+    "x": 988,
+    "y": -284
+  },
+  {
+    "id": 6001406,
+    "name": "Lv.1 Gate",
+    "x": 889,
+    "y": -282
+  },
+  {
+    "id": 6001407,
+    "name": "Lv.1 Gate",
+    "x": 908,
+    "y": -328
+  },
+  {
+    "id": 6001408,
+    "name": "Lv.1 Gate",
+    "x": 930,
+    "y": -383
+  },
+  {
+    "id": 6001409,
+    "name": "Lv.1 Gate",
+    "x": 943,
+    "y": -445
+  },
+  {
+    "id": 6001501,
+    "name": "Expedition Outpost",
+    "x": 1027,
+    "y": -521
+  },
+  {
+    "id": 6001502,
+    "name": "Expedition Outpost",
+    "x": 992,
+    "y": -578
+  },
+  {
+    "id": 6001503,
+    "name": "Expedition Outpost",
+    "x": 989,
+    "y": -716
+  },
+  {
+    "id": 6001504,
+    "name": "Expedition Outpost",
+    "x": 1039,
+    "y": -766
+  },
+  {
+    "id": 6001505,
+    "name": "Expedition Base",
+    "x": 1013,
+    "y": -644
+  },
+  {
+    "id": 6001506,
+    "name": "Lv.1 Gate",
+    "x": 925,
+    "y": -521
+  },
+  {
+    "id": 6001507,
+    "name": "Lv.1 Gate",
+    "x": 908,
+    "y": -573
+  },
+  {
+    "id": 6001508,
+    "name": "Lv.1 Gate",
+    "x": 928,
+    "y": -629
+  },
+  {
+    "id": 6001509,
+    "name": "Lv.1 Gate",
+    "x": 924,
+    "y": -708
+  },
+  {
+    "id": 6001601,
+    "name": "Expedition Outpost",
+    "x": 626,
+    "y": -982
+  },
+  {
+    "id": 6001602,
+    "name": "Expedition Outpost",
+    "x": 696,
+    "y": -942
+  },
+  {
+    "id": 6001603,
+    "name": "Expedition Outpost",
+    "x": 846,
+    "y": -903
+  },
+  {
+    "id": 6001604,
+    "name": "Expedition Outpost",
+    "x": 919,
+    "y": -907
+  },
+  {
+    "id": 6001605,
+    "name": "Expedition Base",
+    "x": 790,
+    "y": -964
+  },
+  {
+    "id": 6001606,
+    "name": "Lv.1 Gate",
+    "x": 596,
+    "y": -881
+  },
+  {
+    "id": 6001607,
+    "name": "Lv.1 Gate",
+    "x": 655,
+    "y": -880
+  },
+  {
+    "id": 6001608,
+    "name": "Lv.1 Gate",
+    "x": 732,
+    "y": -873
+  },
+  {
+    "id": 6001609,
+    "name": "Lv.1 Gate",
+    "x": 794,
+    "y": -857
+  },
+  {
+    "id": 6001701,
+    "name": "Expedition Outpost",
+    "x": 148,
+    "y": -935
+  },
+  {
+    "id": 6001702,
+    "name": "Expedition Outpost",
+    "x": 223,
+    "y": -936
+  },
+  {
+    "id": 6001703,
+    "name": "Expedition Outpost",
+    "x": 382,
+    "y": -925
+  },
+  {
+    "id": 6001704,
+    "name": "Expedition Outpost",
+    "x": 443,
+    "y": -973
+  },
+  {
+    "id": 6001705,
+    "name": "Expedition Base",
+    "x": 308,
+    "y": -911
+  },
+  {
+    "id": 6001706,
+    "name": "Lv.1 Gate",
+    "x": 300,
+    "y": -839
+  },
+  {
+    "id": 6001707,
+    "name": "Lv.1 Gate",
+    "x": 365,
+    "y": -847
+  },
+  {
+    "id": 6001708,
+    "name": "Lv.1 Gate",
+    "x": 437,
+    "y": -862
+  },
+  {
+    "id": 6001709,
+    "name": "Lv.1 Gate",
+    "x": 490,
+    "y": -880
+  },
+  {
+    "id": 6001801,
+    "name": "Expedition Outpost",
+    "x": 87,
+    "y": -553
+  },
+  {
+    "id": 6001802,
+    "name": "Expedition Outpost",
+    "x": 111,
+    "y": -617
+  },
+  {
+    "id": 6001803,
+    "name": "Expedition Outpost",
+    "x": 115,
+    "y": -765
+  },
+  {
+    "id": 6001804,
+    "name": "Expedition Outpost",
+    "x": 77,
+    "y": -822
+  },
+  {
+    "id": 6001805,
+    "name": "Expedition Base",
+    "x": 92,
+    "y": -698
+  },
+  {
+    "id": 6001806,
+    "name": "Lv.1 Gate",
+    "x": 194,
+    "y": -540
+  },
+  {
+    "id": 6001807,
+    "name": "Lv.1 Gate",
+    "x": 194,
+    "y": -623
+  },
+  {
+    "id": 6001808,
+    "name": "Lv.1 Gate",
+    "x": 177,
+    "y": -706
+  },
+  {
+    "id": 6001809,
+    "name": "Lv.1 Gate",
+    "x": 183,
+    "y": -781
+  },
+  {
+    "id": 6002101,
+    "name": "Arsenal",
+    "x": 452,
+    "y": -239
+  },
+  {
+    "id": 6002102,
+    "name": "Arsenal",
+    "x": 699,
+    "y": -226
+  },
+  {
+    "id": 6002103,
+    "name": "Military Base",
+    "x": 522,
+    "y": -259
+  },
+  {
+    "id": 6002104,
+    "name": "Military Base",
+    "x": 645,
+    "y": -263
+  },
+  {
+    "id": 6002105,
+    "name": "Military Fortress",
+    "x": 588,
+    "y": -245
+  },
+  {
+    "id": 6002106,
+    "name": "Lv.2 Gate",
+    "x": 482,
+    "y": -321
+  },
+  {
+    "id": 6002107,
+    "name": "Lv.2 Gate",
+    "x": 566,
+    "y": -328
+  },
+  {
+    "id": 6002108,
+    "name": "Lv.2 Gate",
+    "x": 641,
+    "y": -331
+  },
+  {
+    "id": 6003101,
+    "name": "Arsenal",
+    "x": 851,
+    "y": -360
+  },
+  {
+    "id": 6003102,
+    "name": "Arsenal",
+    "x": 845,
+    "y": -638
+  },
+  {
+    "id": 6003103,
+    "name": "Military Base",
+    "x": 846,
+    "y": -422
+  },
+  {
+    "id": 6003104,
+    "name": "Military Base",
+    "x": 851,
+    "y": -575
+  },
+  {
+    "id": 6003105,
+    "name": "Military Fortress",
+    "x": 864,
+    "y": -495
+  },
+  {
+    "id": 6003106,
+    "name": "Lv.2 Gate",
+    "x": 761,
+    "y": -398
+  },
+  {
+    "id": 6003107,
+    "name": "Lv.2 Gate",
+    "x": 791,
+    "y": -479
+  },
+  {
+    "id": 6003108,
+    "name": "Lv.2 Gate",
+    "x": 792,
+    "y": -583
+  },
+  {
+    "id": 6004101,
+    "name": "Arsenal",
+    "x": 424,
+    "y": -752
+  },
+  {
+    "id": 6004102,
+    "name": "Arsenal",
+    "x": 736,
+    "y": -772
+  },
+  {
+    "id": 6004103,
+    "name": "Military Base",
+    "x": 504,
+    "y": -772
+  },
+  {
+    "id": 6004104,
+    "name": "Military Base",
+    "x": 668,
+    "y": -758
+  },
+  {
+    "id": 6004105,
+    "name": "Military Fortress",
+    "x": 586,
+    "y": -775
+  },
+  {
+    "id": 6004106,
+    "name": "Lv.2 Gate",
+    "x": 438,
+    "y": -706
+  },
+  {
+    "id": 6004107,
+    "name": "Lv.2 Gate",
+    "x": 533,
+    "y": -715
+  },
+  {
+    "id": 6004108,
+    "name": "Lv.2 Gate",
+    "x": 629,
+    "y": -704
+  },
+  {
+    "id": 6005101,
+    "name": "Arsenal",
+    "x": 278,
+    "y": -332
+  },
+  {
+    "id": 6005102,
+    "name": "Arsenal",
+    "x": 260,
+    "y": -682
+  },
+  {
+    "id": 6005103,
+    "name": "Military Base",
+    "x": 252,
+    "y": -394
+  },
+  {
+    "id": 6005104,
+    "name": "Military Base",
+    "x": 268,
+    "y": -607
+  },
+  {
+    "id": 6005105,
+    "name": "Military Fortress",
+    "x": 260,
+    "y": -511
+  },
+  {
+    "id": 6005106,
+    "name": "Lv.2 Gate",
+    "x": 306,
+    "y": -395
+  },
+  {
+    "id": 6005107,
+    "name": "Lv.2 Gate",
+    "x": 303,
+    "y": -511
+  },
+  {
+    "id": 6005108,
+    "name": "Lv.2 Gate",
+    "x": 345,
+    "y": -598
+  },
+  {
+    "id": 6006101,
+    "name": "Research Facility 1",
+    "x": 520,
+    "y": -374
+  },
+  {
+    "id": 6006102,
+    "name": "Research Facility 2",
+    "x": 613,
+    "y": -373
+  },
+  {
+    "id": 6006103,
+    "name": "Research Facility 3",
+    "x": 567,
+    "y": -399
+  },
+  {
+    "id": 6006104,
+    "name": "Lv.3 Gate",
+    "x": 523,
+    "y": -440
+  },
+  {
+    "id": 6006105,
+    "name": "Lv.3 Gate",
+    "x": 583,
+    "y": -440
+  },
+  {
+    "id": 6007101,
+    "name": "Research Facility 1",
+    "x": 728,
+    "y": -467
+  },
+  {
+    "id": 6007102,
+    "name": "Research Facility 2",
+    "x": 737,
+    "y": -547
+  },
+  {
+    "id": 6007103,
+    "name": "Research Facility 3",
+    "x": 698,
+    "y": -511
+  },
+  {
+    "id": 6007104,
+    "name": "Lv.3 Gate",
+    "x": 636,
+    "y": -483
+  },
+  {
+    "id": 6007105,
+    "name": "Lv.3 Gate",
+    "x": 636,
+    "y": -533
+  },
+  {
+    "id": 6008101,
+    "name": "Research Facility 1",
+    "x": 519,
+    "y": -663
+  },
+  {
+    "id": 6008102,
+    "name": "Research Facility 2",
+    "x": 612,
+    "y": -646
+  },
+  {
+    "id": 6008103,
+    "name": "Research Facility 3",
+    "x": 564,
+    "y": -626
+  },
+  {
+    "id": 6008104,
+    "name": "Lv.3 Gate",
+    "x": 539,
+    "y": -564
+  },
+  {
+    "id": 6008105,
+    "name": "Lv.3 Gate",
+    "x": 589,
+    "y": -564
+  },
+  {
+    "id": 6009101,
+    "name": "Research Facility 1",
+    "x": 369,
+    "y": -446
+  },
+  {
+    "id": 6009102,
+    "name": "Research Facility 2",
+    "x": 406,
+    "y": -570
+  },
+  {
+    "id": 6009103,
+    "name": "Research Facility 3",
+    "x": 429,
+    "y": -518
+  },
+  {
+    "id": 6009104,
+    "name": "Lv.3 Gate",
+    "x": 486,
+    "y": -482
+  },
+  {
+    "id": 6009105,
+    "name": "Lv.3 Gate",
+    "x": 486,
+    "y": -542
+  },
+  {
+    "id": 6010001,
+    "name": "Eternal City",
+    "x": 557,
+    "y": -504
+  },
+  {
+    "id": 6020001,
+    "name": "Molten Ark 1",
+    "x": null,
+    "y": null
+  },
+  {
+    "id": 6020002,
+    "name": "Molten Ark 2",
+    "x": null,
+    "y": null
+  },
+  {
+    "id": 6020003,
+    "name": "Molten Ark 3",
+    "x": null,
+    "y": null
+  },
+  {
+    "id": 6020004,
+    "name": "Molten Ark 4",
+    "x": null,
+    "y": null
+  }
+]
