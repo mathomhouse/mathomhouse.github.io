@@ -19,25 +19,54 @@
   var lastMouseX = 0, lastMouseY = 0;
 
   var entities = [];
+  // NWITerritoryContent (power station plots) intentionally excluded here — not real
+  // zone/border walls, and not part of what this layer is meant to show.
+  // NWICity is the capturing player's own base, not a generic map feature — excluded too.
   var TYPE_META = {
-    NWICity: { label: 'City', color: '#eab308', radius: 8 },
     NWIFRWorldBoss: { label: 'World Boss', color: '#ef4444', radius: 6 },
     NWISGHotSpringContent: { label: 'Hot Spring', color: '#38bdf8', radius: 5 },
     NWIExpeditionBase: { label: 'Expedition Base', color: '#f97316', radius: 4 },
     NWIWorldSpecialResource: { label: 'Special Resource', color: '#22c55e', radius: 3 },
-    NWIResource: { label: 'Resource', color: '#a16207', radius: 3 },
-    NWITerritoryContent: { label: 'Alliance Wall', color: '#9ca3af', radius: 2 }
+    NWIResource: { label: 'Resource', color: '#a16207', radius: 3 }
   };
-  // Walls are just raw points (no shape/orientation data), so default them off to avoid clutter.
   var activeTypes = {
-    NWICity: true,
     NWIFRWorldBoss: true,
     NWISGHotSpringContent: true,
     NWIExpeditionBase: true,
     NWIWorldSpecialResource: true,
-    NWIResource: true,
-    NWITerritoryContent: false
+    NWIResource: true
   };
+
+  var mountains = [];
+  var wallEdges = [];
+  var showWalls = true;
+  var WALL_NEIGHBORS = 2; // connect each mountain piece to its 2 nearest neighbors
+  var WALL_MAX_DIST = 25; // tiles; safety cap so isolated/stray points don't get long spurious edges
+
+  function precomputeWallEdges(points, k, maxDist) {
+    var edges = [];
+    var seen = {};
+    var maxDistSq = maxDist * maxDist;
+    for (var i = 0; i < points.length; i++) {
+      var dists = [];
+      for (var j = 0; j < points.length; j++) {
+        if (i === j) continue;
+        var dx = points[i].tileX - points[j].tileX;
+        var dy = points[i].tileY - points[j].tileY;
+        var dsq = dx * dx + dy * dy;
+        if (dsq <= maxDistSq) dists.push({ j: j, d: dsq });
+      }
+      dists.sort(function (a, b) { return a.d - b.d; });
+      for (var n = 0; n < k && n < dists.length; n++) {
+        var j2 = dists[n].j;
+        var key = i < j2 ? i + '_' + j2 : j2 + '_' + i;
+        if (seen[key]) continue;
+        seen[key] = true;
+        edges.push([points[i].tileX, points[i].tileY, points[j2].tileX, points[j2].tileY]);
+      }
+    }
+    return edges;
+  }
 
   function worldToScreen(wx, wy) {
     return { x: wx * view.zoom + view.offsetX, y: wy * view.zoom + view.offsetY };
@@ -46,21 +75,33 @@
     return { x: (sx - view.offsetX) / view.zoom, y: (sy - view.offsetY) / view.zoom };
   }
 
-  function resizeCanvas() {
-    var rect = canvas.parentElement.getBoundingClientRect();
-    canvas.width = Math.max(200, Math.floor(rect.width));
-    canvas.height = Math.max(200, Math.floor(rect.height));
-    draw();
-  }
+  var minZoom = 0.02;
 
-  function fitView() {
-    if (!bounds) return;
+  function computeFitZoom() {
+    if (!bounds) return minZoom;
     var w = bounds.maxTileX - bounds.minTileX;
     var h = bounds.maxTileY - bounds.minTileY;
     var pad = 40;
     var zoomX = (canvas.width - pad * 2) / w;
     var zoomY = (canvas.height - pad * 2) / h;
-    view.zoom = Math.min(zoomX, zoomY);
+    return Math.min(zoomX, zoomY);
+  }
+
+  function resizeCanvas() {
+    var rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width = Math.max(200, Math.floor(rect.width));
+    canvas.height = Math.max(200, Math.floor(rect.height));
+    if (bounds) {
+      minZoom = computeFitZoom();
+      if (view.zoom < minZoom) view.zoom = minZoom;
+    }
+    draw();
+  }
+
+  function fitView() {
+    if (!bounds) return;
+    minZoom = computeFitZoom();
+    view.zoom = minZoom;
     var cx = (bounds.minTileX + bounds.maxTileX) / 2;
     var cy = (bounds.minTileY + bounds.maxTileY) / 2;
     view.offsetX = canvas.width / 2 - cx * view.zoom;
@@ -120,10 +161,43 @@
     ctx.lineWidth = 2;
     ctx.strokeRect(topLeft.x, topLeft.y, bottomRight.x - topLeft.x, bottomRight.y - topLeft.y);
 
+    drawWalls();
     drawEntities();
 
     infoEl.textContent = 'Map: ' + Math.round(bounds.maxTileX - bounds.minTileX) + ' × ' +
       Math.round(bounds.maxTileY - bounds.minTileY) + ' tiles — grid every ' + step + ' tiles — zoom ' + view.zoom.toFixed(3) + 'x';
+  }
+
+  function drawWalls() {
+    if (!showWalls || !mountains.length) return;
+
+    var thicknessPx = Math.max(1.5, 2.2 * view.zoom);
+    ctx.strokeStyle = '#dcdfe3';
+    ctx.lineWidth = thicknessPx;
+    ctx.lineCap = 'round';
+    ctx.globalAlpha = 0.85;
+    ctx.beginPath();
+    for (var i = 0; i < wallEdges.length; i++) {
+      var e = wallEdges[i];
+      var p0 = worldToScreen(e[0], e[1]);
+      var p1 = worldToScreen(e[2], e[3]);
+      if ((p0.x < -20 && p1.x < -20) || (p0.x > canvas.width + 20 && p1.x > canvas.width + 20)) continue;
+      if ((p0.y < -20 && p1.y < -20) || (p0.y > canvas.height + 20 && p1.y > canvas.height + 20)) continue;
+      ctx.moveTo(p0.x, p0.y);
+      ctx.lineTo(p1.x, p1.y);
+    }
+    ctx.stroke();
+
+    var dotR = Math.max(1, 1.6 * view.zoom);
+    ctx.fillStyle = '#eef0f2';
+    for (var m = 0; m < mountains.length; m++) {
+      var mp = worldToScreen(mountains[m].tileX, mountains[m].tileY);
+      if (mp.x < -10 || mp.x > canvas.width + 10 || mp.y < -10 || mp.y > canvas.height + 10) continue;
+      ctx.beginPath();
+      ctx.arc(mp.x, mp.y, dotR, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
   }
 
   function drawEntities() {
@@ -144,12 +218,29 @@
   }
 
   function buildLegend() {
+    legendEl.innerHTML = '';
+
+    if (mountains.length) {
+      var wallItem = document.createElement('div');
+      wallItem.className = 'elm-legend-item' + (showWalls ? ' active' : '');
+      var wallSwatch = document.createElement('span');
+      wallSwatch.className = 'elm-legend-swatch';
+      wallSwatch.style.background = '#dcdfe3';
+      wallItem.appendChild(wallSwatch);
+      wallItem.appendChild(document.createTextNode('Walls (' + mountains.length + ')'));
+      wallItem.addEventListener('click', function () {
+        showWalls = !showWalls;
+        wallItem.classList.toggle('active', showWalls);
+        draw();
+      });
+      legendEl.appendChild(wallItem);
+    }
+
     if (!entities.length) return;
     var counts = {};
     for (var i = 0; i < entities.length; i++) {
       counts[entities[i].type] = (counts[entities[i].type] || 0) + 1;
     }
-    legendEl.innerHTML = '';
     Object.keys(TYPE_META).forEach(function (type) {
       if (!counts[type]) return;
       var meta = TYPE_META[type];
@@ -228,7 +319,7 @@
     var sx = e.clientX - rect.left, sy = e.clientY - rect.top;
     var before = screenToWorld(sx, sy);
     var factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
-    view.zoom = Math.min(50, Math.max(0.02, view.zoom * factor));
+    view.zoom = Math.min(50, Math.max(minZoom, view.zoom * factor));
     view.offsetX = sx - before.x * view.zoom;
     view.offsetY = sy - before.y * view.zoom;
     draw();
@@ -255,6 +346,16 @@
         draw();
       })
       .catch(function () { /* POI layer is optional; blank map still works without it */ });
+
+    fetch('data/eternal-land-mountains.json')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        mountains = data;
+        wallEdges = precomputeWallEdges(mountains, WALL_NEIGHBORS, WALL_MAX_DIST);
+        buildLegend();
+        draw();
+      })
+      .catch(function () { /* wall layer is optional; blank map still works without it */ });
 
     canvas.addEventListener('mousedown', handlePointerDown);
     window.addEventListener('mousemove', handlePointerMove);
